@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>HUDDLE｜Learn Together. Grow Together.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{--bg:#FFFFFF;--card:#FFFFFF;--ink:#111827;--mute:#6B7280;--line:#E5E7EB;--accent:#2563EB;--on:#fff;--hl:#F3F4F6;--ok:#16A34A;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B0B0C;--card:#0B0B0C;--ink:#F3F4F6;--mute:#9CA3AF;--line:#27272A;--accent:#60A5FA;--on:#0B0B0C;--hl:#1F1F23}}
+:root[data-theme="dark"]{--bg:#0B0B0C;--card:#0B0B0C;--ink:#F3F4F6;--mute:#9CA3AF;--line:#27272A;--accent:#60A5FA;--on:#0B0B0C;--hl:#1F1F23}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.6}
+#app{max-width:520px;margin:0 auto;padding:28px 20px 100px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.brand{font-weight:800;font-size:28px;letter-spacing:.06em;margin:0;line-height:1.1}
+.brand span{color:var(--ink)}
+.tag{margin:4px 0 0;color:var(--mute);font-size:14px}
+h2{font-size:20px;margin:0 0 4px;font-weight:700}
+h3{font-size:17px;margin:0;font-weight:700}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px}
+.chip{border:0;background:var(--hl);border-radius:99px;padding:5px 14px;font-size:14px;white-space:nowrap;color:var(--mute)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 0;margin:0}
+.row{display:flex;align-items:center;gap:10px}
+.sp{flex:1}
+.av{width:34px;height:34px;border-radius:50%;background:var(--hl);color:var(--ink);font-weight:700;display:grid;place-items:center;flex:none;border:2px solid var(--card)}
+.stack .av{margin-left:-10px}.stack .av:first-child{margin-left:0}
+.meta{font-size:13px;color:var(--mute)}
+.pill{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:var(--mute)}
+.pill.t{background:var(--hl);color:var(--ink);border-color:var(--hl);font-weight:500}
+.body{margin:8px 0 0;white-space:pre-wrap;font-size:15px}
+.prev{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.act{display:flex;gap:8px;margin-top:12px}
+.btn{border:0;background:transparent;border-radius:8px;padding:6px 16px 6px 0;font-size:14px;color:var(--mute)}
+.btn.on{color:var(--accent);font-weight:500}
+.btn.p{background:var(--accent);color:var(--on);padding:8px 18px;font-weight:500}
+.btn.p:disabled{opacity:.55;cursor:default}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:9px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input[type=text],select,textarea{width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px}
+textarea{min-height:150px;resize:vertical}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.err{color:#D6336C;font-size:14px;margin:10px 0 0;min-height:20px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+.nav div{max-width:520px;margin:0 auto;display:flex}
+.nav button{flex:1;border:0;background:none;padding:8px 2px;font-size:13px;color:var(--mute);position:relative}
+.nav button.on{color:var(--accent);font-weight:700}
+.nav .add{color:var(--accent);font-weight:700}
+.dot{position:absolute;top:4px;right:calc(50% - 22px);background:#D6336C;color:#fff;border-radius:9px;font-size:11px;min-width:16px;height:16px;line-height:16px;font-weight:700}
+.stats{display:flex;gap:10px}
+.stat{flex:1;text-align:center;padding:8px 4px}
+.stat b{display:block;font-size:24px;font-weight:700}
+.back{border:0;background:none;color:var(--accent);padding:0;margin:0 0 10px;font-weight:700}
+.note{padding:12px 0;border-bottom:1px solid var(--line)}
+.note.un{font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 18px;border-radius:99px;font-size:14px;z-index:9}
+.empty{text-align:center;color:var(--mute);padding:36px 0}
+.banner{background:var(--bl);border-radius:14px;padding:18px 16px;margin-bottom:14px}
+.banner .av{background:var(--card);border-color:var(--card)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .banner{background:var(--bd)}}
+:root[data-theme="dark"] .banner{background:var(--bd)}
+.av.big{width:64px;height:64px;font-size:34px}
+.clock{font-size:72px;font-weight:300;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:.02em;margin:10px 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="nav"><div id="nav"></div></div>
+<script>
+const KEY="huddle-v1";
+const seed=()=>({
+ name:"我",
+ posts:[
+  {id:1,type:"解題",subj:"數學",title:"二次函數求最大值：先配方再看頂點",body:"步驟：\n1. 把 y = ax² + bx + c 配成 a(x − h)² + k\n2. 頂點就是 (h, k)\n3. a < 0 時 k 是最大值\n\n小提醒：題目限定 x 的範圍時，要比較端點。",author:"小宇",vis:"public",likes:12,time:"2 小時前"},
+  {id:2,type:"筆記",subj:"英文",title:"長難句拆解三步驟",body:"先找主要動詞，再切掉修飾的片語，最後把子句還原成短句。\n每天只練 3 句，兩週後閱讀速度會明顯變快。",author:"Mia",vis:"public",likes:9,time:"5 小時前"},
+  {id:3,type:"學習方法",subj:"專注",title:"番茄鐘不夠用？我改成 40/10",body:"25 分鐘剛進入狀況就被打斷，所以我改成專注 40 分鐘、休息 10 分鐘。\n休息時一定離開桌面，手機放到另一個房間。",author:"阿哲",vis:"public",likes:21,time:"昨天"},
+  {id:4,type:"筆記",subj:"生物",title:"細胞週期一張圖記完",body:"G1 → S → G2 → M。\n記法：長胖（G1）、複製（S）、準備（G2）、分家（M）。",author:"Lin",vis:"public",likes:7,time:"昨天"},
+  {id:5,type:"解題",subj:"物理",title:"斜面問題：受力要沿斜面和垂直方向分解",body:"重力分解成 mg sinθ（沿斜面）與 mg cosθ（垂直斜面）。\n先畫圖、再列式，九成的錯誤都出在沒畫圖。",author:"小宇",vis:"public",likes:15,time:"2 天前"}
+ ],
+ liked:[],saved:[],joined:[],checks:{},invited:[],
+ notes:[{id:1,text:"歡迎來到 HUDDLE！加入一個小組，開始你的第一次打卡。",read:false,time:"剛剛"}]
+});
+const GROUPS=[
+ {id:"g1",name:"國三會考衝刺組",goal:"每天完成 1 回歷屆題",members:[["小宇",6],["Mia",5],["阿哲",7],["Lin",3]]},
+ {id:"g2",name:"大學期中不崩潰",goal:"每週讀書 10 小時",members:[["Ken",4],["Joy",6],["Sam",2]]},
+ {id:"g3",name:"英文單字互相盯",goal:"每天背 20 個單字",members:[["Mia",7],["Amy",5],["Leo",4],["Ray",6],["Eva",3]]}
+];
+const MG={g1:{"小宇":"每天 1 回歷屆題，週末 2 回",Mia:"數學與英文各複習一章","阿哲":"會考前總複習完三冊",Lin:"補強自然科"},g2:{Ken:"期中前讀完兩門主修",Joy:"每週固定讀書 10 小時",Sam:"先把作業補齊"},g3:{Mia:"每天背 20 個字",Amy:"週末複習本週單字",Leo:"週間每天 10 個字",Ray:"背完全民英檢初級字彙",Eva:"每天聽一篇英文短文"}};
+const wk=()=>Math.floor(Date.now()/6048e5);
+const groupForm=()=>{const d=U.gd||{};return `<button class="back" data-a="gcancel">‹ 返回社群</button><h2>建立學習小組</h2><p class="sub">設定名稱、科目、目標和成員，建立後你會自動加入。</p><label for="g-name">小組名稱</label><input type="text" id="g-name" value="${esc(d.name||"")}" maxlength="20" placeholder="例如：期末考衝刺小隊"><label for="g-subj">科目</label><input type="text" id="g-subj" value="${esc(d.subj||"")}" maxlength="20" placeholder="例如：數學"><label for="g-goal">小組目標</label><input type="text" id="g-goal" value="${esc(d.goal||"")}" maxlength="40" placeholder="例如：每天完成 1 回歷屆題"><label for="g-mem">成員暱稱（用逗號分隔）</label><input type="text" id="g-mem" value="${esc(d.mem||"")}" placeholder="例如：小明, 小華, 阿美"><p class="meta" style="margin-top:6px">目前成員只會顯示為名單上的名字。</p><p class="err" role="alert">${esc(U.gerr||"")}</p><button class="btn p" style="width:100%;padding:12px" data-a="gcreate">建立小組</button>`};
+const AVATARS=["😀","😎","🤓","🦉","🐱","🐶","🦊","🐼","🌱","⭐","📚","🚀"];
+const BGS=[{k:"gray",c:"#F3F4F6",d:"#1F1F23"},{k:"blue",c:"#DBEAFE",d:"#1E3A8A"},{k:"green",c:"#DCFCE7",d:"#14532D"},{k:"yellow",c:"#FEF9C3",d:"#713F12"},{k:"pink",c:"#FCE7F3",d:"#831843"},{k:"purple",c:"#EDE9FE",d:"#4C1D95"}];
+const bgOf=()=>BGS.find(b=>b.k===S.bg)||BGS[0];
+const ACCS=[{k:"hat",e:"🎩",n:"紳士帽",c:15},{k:"glass",e:"🕶️",n:"墨鏡",c:20},{k:"bow",e:"🎀",n:"蝴蝶結",c:15},{k:"crown",e:"👑",n:"皇冠",c:40}];
+const mine=()=>{const p=PETS.find(x=>x.k===S.active)||PETS.find(x=>S.pets.some(o=>o.k===x.k));const a=ACCS.find(x=>x.k===S.acc);return p?(a?a.e:"")+p.e:""};
+const PETS=[{k:"cat",e:"🐱",n:"小橘貓"},{k:"dog",e:"🐶",n:"小柴犬"},{k:"rabbit",e:"🐰",n:"兔兔"},{k:"penguin",e:"🐧",n:"企鵝"},{k:"fox",e:"🦊",n:"小狐"},{k:"panda",e:"🐼",n:"熊貓"},{k:"wizard",e:"🧙",n:"見習法師"},{k:"astro",e:"🧑‍🚀",n:"太空人"},{k:"scholar",e:"🧑‍🎓",n:"學士生"}];
+const AWAY={g1:{Lin:4},g2:{Sam:5},g3:{Ray:3}};const away=(gid,m)=>(AWAY[gid]||{})[m[0]]||0;
+const PARTNERS=[["小宇","國三・數學、理化","想找每天一起刷題的夥伴"],["Joy","大二・資工","期中考前互相檢查進度"],["阿哲","高二・英文","一起準備多益"]];
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.posts)S=seed();S.pomo=S.pomo||{days:{},min:0};S.pomo.days=S.pomo.days||{};S.mygoal=S.mygoal||{};S.nudged=S.nudged||{};S.pets=S.pets||[];S.stars=S.stars||0;S.claimed=S.claimed||{};S.accs=S.accs||[];S.active=S.active||"";S.acc=S.acc||"";S.avatar=S.avatar||"";S.avatarImg=S.avatarImg||"";S.myGroups=S.myGroups||[];S.bg=S.bg||"gray";S.disc=S.disc||{g1:[{author:"小宇",text:"今天的歷屆題第 12 題有人算出來嗎？",time:"今天"},{author:"Mia",text:"我用配方法做，頂點代進去就好。",time:"今天"}],g2:[{author:"Joy",text:"週五晚上要不要線上一起讀書？",time:"昨天"}],g3:[{author:"Amy",text:"今天的 20 個字背完了，大家加油！",time:"今天"}]};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("儲存空間不足，部分內容可能無法保留")}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dstr=d=>{const x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+const today=()=>dstr(new Date());
+const allG=()=>[...GROUPS,...(S.myGroups||[])];
+const gname=id=>(allG().find(g=>g.id===id)||{}).name||"";
+const U={view:"home",filter:"全部",subj:"全部",psubj:"全部",edit:false,zen:false,open:null,gid:null,ptab:"posts",err:"",draft:{type:"筆記",subj:"",title:"",body:"",vis:"public"}};
+let toastT;
+function toast(t){document.querySelectorAll(".toast").forEach(e=>e.remove());const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);clearTimeout(toastT);toastT=setTimeout(()=>d.remove(),1800)}
+function addNote(text){S.notes.unshift({id:Date.now(),text,read:false,time:"剛剛"});save();render()}
+const unread=()=>S.notes.filter(n=>!n.read).length;
+function streak(){let n=0,d=new Date();if(!S.checks[dstr(d)])d.setDate(d.getDate()-1);while(S.checks[dstr(d)]&&(S.checks[dstr(d)].length)){n++;d.setDate(d.getDate()-1)}return n}
+function myWeek(gid){let n=0,d=new Date();for(let i=0;i<7;i++){if((S.checks[dstr(d)]||[]).includes(gid))n++;d.setDate(d.getDate()-1)}return n}
+const visible=p=>p.vis==="public"||(p.vis.startsWith("g:")&&S.joined.includes(p.vis.slice(2)));
+
+function postCard(p){
+ const open=U.open===p.id,lk=S.liked.includes(p.id),sv=S.saved.includes(p.id);
+ const vis=p.vis==="public"?"":"　"+(p.vis==="private"?"僅自己":esc(gname(p.vis.slice(2))));
+ return `<article class="card"><h3>${esc(p.title)}</h3><div class="meta" style="margin-top:2px">${esc(p.author)}　${esc(p.time)}　${esc(p.type)}${p.subj?" / "+esc(p.subj):""}${vis}</div>
+ 
+ 
+ <p class="body ${open?"":"prev"}">${esc(p.body)}</p>${(p.imgs||[]).length?`<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">${p.imgs.map((s,i)=>`<img src="${s}" alt="${esc(p.title)} 圖片 ${i+1}" style="${open?"max-width:100%;max-height:360px":"width:84px;height:84px;object-fit:cover"};border-radius:8px">`).join("")}</div>`:""}
+ <div class="act"><button class="btn ${sv?"on":""}" data-a="save" data-id="${p.id}" aria-pressed="${sv}">${sv?"已收藏":"收藏"}</button><div class="sp"></div><button class="btn" data-a="open" data-id="${p.id}">${open?"收合":"閱讀全文"}</button></div></article>`}
+
+function home(){
+ const types=["全部","筆記","解題","學習方法"];
+ const base=S.posts.filter(visible).filter(p=>U.filter==="全部"||p.type===U.filter);const list=base.filter(p=>U.subj==="全部"||sj(p)===U.subj);
+ return `<div class="row"><h1 class="brand"><span>HUDDLE</span></h1><div class="sp"></div><button class="btn" style="padding-right:0" data-a="nav" data-v="notifs">通知${unread()?` (${unread()})`:""}</button></div><p class="tag">讓學習不再是一個人的事。</p>
+ 
+ ${subjRow(base,U.subj,"subj")}${list.map(postCard).join("")||'<div class="empty">這個分類還沒有內容。<br>成為第一個分享的人。</div>'}`}
+
+function community(){
+ if(U.creating)return groupForm();
+ if(U.gid){
+  const g=allG().find(x=>x.id===U.gid),done=(S.checks[today()]||[]).includes(g.id),w=myWeek(g.id);
+  const j=S.joined.includes(g.id);const all=j?[...g.members,[S.name+"（你）",w]]:g.members;
+  return `<button class="back" data-a="back">‹ 返回社群</button><h2>${esc(g.name)}</h2>${g.subj?`<div class="meta">${esc(g.subj)}</div>`:""}<p class="sub">共同目標：${esc(g.goal)}${j?"":"（預覽中：加入後才能打卡與加油）"}</p>
+  <div class="card"><b>本週小組進度</b><div class="bar" role="progressbar" aria-valuenow="${Math.round(all.reduce((a,m)=>a+m[1],0)/(all.length*7)*100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${all.reduce((a,m)=>a+m[1],0)/(all.length*7)*100}%"></i></div><div class="meta">全組已累積 ${all.reduce((a,m)=>a+m[1],0)} 次打卡</div>${(()=>{const t=all.reduce((a,m)=>a+m[1],0),need=all.length*3,ok=t>=need&&w>=1,got=S.claimed[g.id]===wk();return `<div class="meta" style="margin-top:6px">本週任務：全組累積 ${need} 次打卡，且你至少打卡 1 次（${Math.min(t,need)} / ${need}）</div>${ok&&j?`<div class="act"><button class="btn p" data-a="claim" data-id="${g.id}" ${got?"disabled":""}>${got?"本週獎勵已領取":"領取小組獎勵"}</button></div>`:""}`})()}
+  <div class="act">${j?`<button class="btn p" data-a="check" data-id="${g.id}" ${done?"disabled":""}>${done?"今天已打卡":"今天完成了"}</button>`:`<button class="btn p" data-a="join" data-id="${g.id}">加入小組，開始打卡</button>`}</div></div>
+  ${(()=>{const gp=S.pets.filter(o=>o.from===g.name).map(o=>{const p=PETS.find(x=>x.k===o.k);return p?p.e:""}).join(" ");return gp?`<p class="meta" style="margin-top:14px">這個小組領到的夥伴：<span style="font-size:22px">${gp}</span></p>`:""})()}${j?`<h3 style="margin:18px 0 4px">我在這個小組的目標</h3><div class="row" style="margin:8px 0"><input type="text" id="g-goal" value="${esc(S.mygoal[g.id]||"")}" placeholder="例如：每天完成 1 回歷屆題" maxlength="40" aria-label="我的目標"><button class="btn p" data-a="gsave" data-id="${g.id}">儲存</button></div>`:""}
+  <h3 style="margin:18px 0 4px">討論區</h3>
+  ${(S.disc[g.id]||[]).map(m=>`<div class="note"><b>${esc(m.author)}</b>　<span class="meta">${esc(m.time)}</span><div>${esc(m.text)}</div></div>`).join("")||'<div class="empty">還沒有討論。</div>'}
+  ${j?`<div class="row" style="margin:12px 0"><input type="text" id="d-text" placeholder="說點什麼，或問個問題" maxlength="200" aria-label="留言"><button class="btn p" data-a="dpost" data-id="${g.id}">送出</button></div>`:""}
+  <h3 style="margin:18px 0 4px">成員</h3>
+  ${all.map((m,i)=>`<div class="card"><div class="row"><div class="av" aria-hidden="true">${esc(m[0][0])}</div><div class="sp"><b>${j&&i===all.length-1?mine()+" ":""}${esc(m[0])}</b><div class="meta">本週 ${m[1]} / 7 天${away(g.id,m)?`　已 ${away(g.id,m)} 天沒上線`:""}</div>${goalOf(g.id,m,j&&i===all.length-1)?`<div class="body" style="margin:2px 0 0">目標：${esc(goalOf(g.id,m,j&&i===all.length-1))}</div>`:""}</div>${j&&i<all.length-1?`${away(g.id,m)?`<button class="btn" data-a="nudge" data-v="${esc(m[0])}" ${S.nudged[m[0]]===today()?"disabled":""}>${S.nudged[m[0]]===today()?"已提醒":"提醒"}</button>`:`<button class="btn" data-a="cheer" data-v="${esc(m[0])}">加油</button>`}`:""}</div><div class="bar"><i style="width:${m[1]/7*100}%"></i></div></div>`).join("")}`}
+ return `<div class="row"><h2>小組與夥伴</h2><div class="sp"></div><button class="btn p" data-a="gnew">建立小組</button></div><p class="sub">加入小型學習社群，設定共同目標，互相鼓勵。</p>${boardV()}
+ ${allG().map(g=>{const j=S.joined.includes(g.id);return `<div class="card">
+ <h3>${esc(g.name)}</h3><div class="meta">${g.subj?esc(g.subj)+"　":""}${g.members.length+(j?1:0)} 人　目標：${esc(g.goal)}</div>
+ <div class="act">${j?`<button class="btn p" data-a="gopen" data-id="${g.id}">進入小組</button><button class="btn" data-a="leave" data-id="${g.id}">退出</button>`:`<button class="btn p" data-a="join" data-id="${g.id}">加入小組</button><button class="btn" data-a="gopen" data-id="${g.id}">查看小組</button>`}${g.id[0]==="u"?(U.delc===g.id?`<button class="btn" style="color:#D6336C" data-a="gdelok" data-id="${g.id}">確定刪除</button><button class="btn" data-a="gdelno">取消</button>`:`<button class="btn" data-a="gdel" data-id="${g.id}">刪除小組</button>`):""}</div></div>`}).join("")}
+ <h3 style="margin:22px 0 2px">找學習夥伴</h3>
+ ${PARTNERS.map(p=>{const iv=S.invited.includes(p[0]);return `<div class="card"><div class="row"><div class="av" aria-hidden="true">${esc(p[0][0])}</div><div class="sp"><b>${esc(p[0])}</b> <span class="meta">${esc(p[1])}</span><div class="meta">${esc(p[2])}</div></div><button class="btn ${iv?"on":""}" data-a="invite" data-v="${esc(p[0])}" ${iv?"disabled":""}>${iv?"已邀請":"邀請"}</button></div></div>`}).join("")}`}
+
+function create(){
+ const d=U.draft;
+ return `<h2>發佈內容</h2><p class="sub">分享是自願的。你決定誰可以看到。</p>
+ <label id="lt">內容類型</label><div class="seg" role="group" aria-labelledby="lt">${["筆記","解題","學習方法"].map(t=>`<button class="chip ${d.type===t?"on":""}" data-a="ptype" data-v="${t}">${t}</button>`).join("")}</div>
+ <label for="f-subj">科目或主題</label><input type="text" id="f-subj" value="${esc(d.subj)}" placeholder="例如：數學、英文單字" maxlength="20" list="subjs"><datalist id="subjs">${["國文","英文","數學","自然","社會","程式","其他"].map(x=>`<option value="${x}">`).join("")}</datalist>
+ <label for="f-title">標題</label><input type="text" id="f-title" value="${esc(d.title)}" placeholder="一句話說明這份內容" maxlength="50">
+ <label for="f-body">內容</label><textarea id="f-body" placeholder="寫下你的筆記、解題步驟或學習心得">${esc(d.body)}</textarea><label>圖片（最多 3 張）</label><div class="row" style="flex-wrap:wrap;gap:10px"><button class="btn p" data-a="pickpost">加入圖片</button><input type="file" id="p-file" accept="image/*" hidden>${(d.imgs||[]).map((s,i)=>`<div style="position:relative"><img src="${s}" alt="已選圖片 ${i+1}" style="width:72px;height:72px;object-fit:cover;border-radius:8px"><button class="btn" style="position:absolute;top:-6px;right:-6px;background:var(--ink);color:var(--bg);border-radius:50%;width:22px;height:22px;padding:0" data-a="rmpimg" data-v="${i}" aria-label="移除圖片 ${i+1}">×</button></div>`).join("")}</div>
+ <label for="f-vis">誰可以看到</label><select id="f-vis"><option value="public">所有人</option><option value="group" ${d.vis==="group"?"selected":""}>僅小組看到</option><option value="private" ${d.vis==="private"?"selected":""}>僅自己（私人學習紀錄）</option></select>${d.vis==="group"?(S.joined.length?`<label for="f-gid">選擇小組</label><select id="f-gid">${S.joined.map(id=>`<option value="${id}" ${d.gid===id?"selected":""}>${esc(gname(id))}</option>`).join("")}</select>`:`<p class="meta" style="margin-top:8px">你還沒加入任何小組。先到「社群」加入小組，才能只分享給小組。</p>`):""}
+ <p class="err" role="alert">${esc(U.err)}</p><button class="btn p" style="width:100%;padding:12px" data-a="publish">發佈</button>`}
+
+function profile(){
+ const mine=S.posts.filter(p=>p.author===S.name),sv=S.posts.filter(p=>S.saved.includes(p.id)&&visible(p));
+ const base=U.ptab==="posts"?mine:sv;const list=base.filter(p=>U.psubj==="全部"||sj(p)===U.psubj);
+ return `<div class="row banner" style="--bl:${bgOf().c};--bd:${bgOf().d}">${S.avatarImg?`<div class="av big" style="overflow:hidden;padding:0"><img src="${S.avatarImg}" alt="" style="width:100%;height:100%;object-fit:cover"></div>`:`<div class="av big" aria-hidden="true">${S.avatar||esc(S.name[0])}</div>`}<div><h2 style="margin:0">${esc(S.name)}的學習檔案</h2><div class="meta">${S.goal?"目標："+esc(S.goal):"Learn Together. Grow Together."}</div></div><div class="sp"></div><button class="btn" data-a="pedit">編輯</button></div>${U.edit?editForm():S.bio?`<p class="body" style="margin:0 0 14px">${esc(S.bio)}</p>`:""}
+ <div class="stats"><div class="stat"><b>${streak()}</b><span class="meta">連續打卡天</span></div><div class="stat"><b>${mine.length}</b><span class="meta">我的分享</span></div><div class="stat"><b>${S.joined.length}</b><span class="meta">加入小組</span></div><div class="stat"><b>${Object.values(S.pomo.days).reduce((a,b)=>a+b,0)}</b><span class="meta">專注次數</span></div></div>
+ <h3 style="margin:18px 0 4px">我的小寵物與獎勵</h3><div class="meta">星星 ${S.stars} 顆　已收集 ${S.pets.length} / ${PETS.length}</div><div class="row" style="gap:8px;flex-wrap:wrap;margin:10px 0">${PETS.map(p=>{const o=S.pets.find(x=>x.k===p.k);return `<button data-a="pactive" data-v="${p.k}" ${o?"":"disabled"} aria-label="${o?esc(p.n):"尚未獲得"}" aria-pressed="${S.active===p.k}" style="border:0;background:none;color:inherit;padding:0;text-align:center;width:56px;${o?"":"opacity:.25;filter:grayscale(1)"}${S.active===p.k?";outline:2px solid var(--accent);border-radius:10px":""}"><div style="font-size:30px;line-height:1.2">${p.e}</div><div class="meta" style="font-size:11px">${o?esc(p.n):"？"}</div></button>`}).join("")}</div><h3 style="margin:14px 0 4px">星星商店</h3><div class="meta">點選寵物可設為主角，買到的配件可以穿戴。</div>${ACCS.map(a=>{const own=S.accs.includes(a.k);return `<div class="note"><div class="row"><span style="font-size:24px">${a.e}</span><div class="sp"><b>${esc(a.n)}</b>${own?"":`<span class="meta">　${a.c} 顆星星</span>`}</div><button class="btn ${S.acc===a.k?"on":""}" data-a="${own?"wear":"buy"}" data-v="${a.k}">${own?(S.acc===a.k?"取下":"穿戴"):"兌換"}</button></div></div>`}).join("")}
+ <div class="chips"><button class="chip ${U.ptab==="posts"?"on":""}" data-a="ptab" data-v="posts">我的內容</button><button class="chip ${U.ptab==="saved"?"on":""}" data-a="ptab" data-v="saved">收藏</button></div>
+ ${subjRow(base,U.psubj,"psubj")}${list.map(postCard).join("")||`<div class="empty">${U.ptab==="posts"?"還沒有內容。發佈你的第一篇筆記，或寫一則私人學習紀錄。":"還沒有收藏。到首頁找找有用的內容。"}</div>`}`}
+
+function notifs(){
+ return `<button class="back" data-a="nav" data-v="home">‹ 返回首頁</button><h2>通知</h2>${S.notes.map(n=>`<div class="note ${n.read?"":"un"}">${esc(n.text)}<div class="meta">${esc(n.time)}</div></div>`).join("")||'<div class="empty">目前沒有通知。</div>'}`}
+
+const sj=p=>p.subj||"未分類";
+const board=()=>allG().map(g=>{const j=S.joined.includes(g.id);const ms=j?[...g.members,["me",myWeek(g.id)]]:g.members;const t=ms.reduce((a,m)=>a+m[1],0);return{g,j,p:t/(ms.length*7)*100}}).sort((a,b)=>b.p-a.p);
+const boardV=()=>{const b=board(),k=b.findIndex(x=>x.j);const tip=k>0?`<p class="meta">你的小組目前第 ${k+1} 名，平均完成率再提高 ${Math.ceil(b[k-1].p-b[k].p)}% 就能追上第 ${k} 名。</p>`:k===0?`<p class="meta">你的小組目前是第 1 名，繼續保持！</p>`:"";return `<h3 style="margin:4px 0 2px">本週小組 PK</h3><p class="sub" style="margin-bottom:4px">以平均打卡完成率排名，人數不同也公平。</p>${b.map((x,i)=>`<div class="note"><div class="row"><b style="width:22px">${i+1}</b><div class="sp"><span ${x.j?'style="color:var(--accent);font-weight:700"':""}>${esc(x.g.name)}${x.j?"（你的小組）":""}</span><div class="bar"><i style="width:${x.p}%"></i></div></div><span class="meta">${Math.round(x.p)}%</span></div></div>`).join("")}${tip}<h3 style="margin:24px 0 2px">所有小組</h3>`};
+const goalOf=(gid,m,me)=>me?(S.mygoal[gid]||""):((MG[gid]||{})[m[0]]||"");
+function subjRow(list,cur,act){const s=[...new Set(list.map(sj))];return `<div class="chips" role="group" aria-label="科目分類"><button class="chip ${cur==="全部"?"on":""}" data-a="${act}" data-v="全部">全部科目</button>${s.map(x=>`<button class="chip ${cur===x?"on":""}" data-a="${act}" data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div>`}
+const editForm=()=>`<div class="card"><label style="margin-top:0">頭像</label><div class="row" style="margin-bottom:8px"><button class="btn p" data-a="pickimg">上傳照片</button>${S.avatarImg?`<button class="btn" data-a="rmimg">移除照片</button>`:""}<input type="file" id="a-file" accept="image/*" hidden></div><div class="row" style="flex-wrap:wrap;gap:6px">${AVATARS.map(a=>`<button class="chip ${S.avatar===a?"on":""}" style="font-size:22px;padding:4px 10px" data-a="avatar" data-v="${a}" aria-label="頭像 ${a}" aria-pressed="${S.avatar===a}">${a}</button>`).join("")}<button class="chip ${S.avatar?"":"on"}" data-a="avatar" data-v="">用文字</button></div><label for="e-av">自訂文字或表情（最多 2 個字）</label><input type="text" id="e-av" value="${esc(AVATARS.includes(S.avatar)?"":S.avatar)}" maxlength="4" placeholder="例如：Z 或 🍀"><label>背景顏色</label><div class="row" style="gap:10px">${BGS.map(b=>`<button data-a="bg" data-v="${b.k}" aria-label="背景 ${b.k}" aria-pressed="${bgOf().k===b.k}" style="width:34px;height:34px;border-radius:50%;border:2px solid ${bgOf().k===b.k?"var(--accent)":"var(--line)"};background:${b.c}"></button>`).join("")}</div><label for="e-name">暱稱</label><input type="text" id="e-name" value="${esc((U.ed||S).name)}" maxlength="12"><label for="e-goal">學習目標</label><input type="text" id="e-goal" value="${esc((U.ed||S).goal||"")}" maxlength="30" placeholder="例如：會考數學 A+"><label for="e-bio">自我介紹</label><input type="text" id="e-bio" value="${esc((U.ed||S).bio||"")}" maxlength="60"><div class="act"><button class="btn p" data-a="psave">儲存</button><button class="btn" data-a="pedit">取消</button></div></div>`;
+const T={mode:"focus",len:25,left:1500,end:0,run:false,iv:null,subj:""};const T0=Date.now();
+const AU={el:null,cur:"off",vol:.6};
+function mkWav(k){const sr=22050,n=sr*3,b=new Uint8Array(44+n*2),dv=new DataView(b.buffer);const ws=(o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i))};ws(0,"RIFF");dv.setUint32(4,36+n*2,true);ws(8,"WAVEfmt ");dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,sr,true);dv.setUint32(28,sr*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);ws(36,"data");dv.setUint32(40,n*2,true);const f=new Float32Array(n);let l=0,p=0,q=0,mx=.0001;for(let i=0;i<n;i++){const w=Math.random()*2-1;let y=w;if(k==="brown"){l=(l+.02*w)/1.02;y=l}else if(k==="rain"){p+=.6*(w-p);q+=.05*(w-q);y=p-q}f[i]=y;mx=Math.max(mx,Math.abs(y))}for(let i=0;i<n;i++)dv.setInt16(44+i*2,f[i]/mx*26000,true);let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return"data:audio/wav;base64,"+btoa(s)}
+function sound(k){if(AU.el){AU.el.pause();AU.el=null}AU.cur=k;if(k==="off")return;try{const a=new Audio(mkWav(k));a.loop=true;a.volume=AU.vol;AU.el=a;a.play().catch(()=>toast("無法播放聲音，請確認手機音量與靜音開關"))}catch(e){toast("無法播放聲音")}}
+const ROOM=[["小宇","數學歷屆題",18],["Mia","英文閱讀",32],["Joy","資料結構",7],["阿哲","物理",25]];
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+function tick(){const l=Math.max(0,Math.round((T.end-Date.now())/1000));T.left=l;const el=document.getElementById("time");if(el){el.textContent=fmt(l);document.getElementById("pb").style.width=(1-l/(T.len*60))*100+"%"}if(l<=0)finish()}
+function finish(){clearInterval(T.iv);T.run=false;if(T.mode==="focus"){const t=today();S.pomo.days[t]=(S.pomo.days[t]||0)+1;S.pomo.min=(S.pomo.min||0)+T.len;save();toast("專注完成，休息一下吧")}else toast("休息結束，準備下一輪");T.left=T.len*60;render()}
+function focusV(){const td=S.pomo.days[today()]||0;
+ return `<div class="row"><h2>專注計時</h2><div class="sp"></div><button class="btn" style="padding-right:0" data-a="zen">${U.zen?"離開專注模式":"專注模式"}</button></div><p class="sub">${T.mode==="focus"?"專注一段時間，再好好休息。":"休息中，離開桌面動一動。"}</p>
+ <div class="chips" style="padding-top:0" role="group" aria-label="計時模式">${[["focus:25","專注 25 分"],["focus:40","專注 40 分"],["break:5","休息 5 分"],["break:10","休息 10 分"]].map(([k,t])=>`<button class="chip ${T.mode+":"+T.len===k?"on":""}" data-a="pmode" data-v="${k}">${t}</button>`).join("")}</div>
+ <div class="card"><input type="text" id="t-subj" value="${esc(T.subj)}" placeholder="我正在讀…（選填）" maxlength="20" aria-label="我正在讀" style="text-align:center;border:0;border-bottom:1.5px solid var(--line);border-radius:0"><div class="clock" id="time" role="timer" aria-live="off">${fmt(T.left)}</div><div class="bar"><i id="pb" style="width:${(1-T.left/(T.len*60))*100}%"></i></div>
+ <div class="act" style="justify-content:center"><button class="btn p" style="min-width:110px;padding:10px" data-a="pstart">${T.run?"暫停":T.left<T.len*60?"繼續":"開始"}</button><button class="btn" style="padding:10px 18px" data-a="preset">重設</button></div></div>
+ <h3 style="margin:22px 0 2px">背景聲音</h3><div class="chips" style="padding-top:4px" role="group" aria-label="背景聲音">${[["off","關閉"],["rain","雨聲"],["white","白噪音"],["brown","深夜低頻"]].map(([k,t])=>`<button class="chip ${AU.cur===k?"on":""}" data-a="snd" data-v="${k}">${t}</button>`).join("")}</div><input type="range" id="a-vol" min="0" max="100" value="${AU.vol*100}" aria-label="音量" style="width:100%;margin:6px 0 4px"><div class="meta" style="margin-bottom:14px">沒聲音？請確認手機音量，並關閉靜音模式。</div>
+ <div class="stats"><div class="stat"><b>${td}</b><span class="meta">今天專注次數</span></div><div class="stat"><b>${S.pomo.min||0}</b><span class="meta">累積專注分鐘</span></div></div>${(()=>{const e=Math.floor((Date.now()-T0)/60000);const me=T.run&&T.mode==="focus";const rows=ROOM.map(r=>[r[0],r[1],(r[2]+e)%45+1]);const n=rows.length+(me?1:0);return `<h3 style="margin:24px 0 4px">一起讀書</h3><p class="sub">目前 ${n} 人正在專注。開始專注計時後，你也會出現在這裡。</p>${me?`<div class="note"><b>${esc(S.name)}（你）</b>　<span class="meta">${esc(T.subj||"專注中")}　已專注 ${Math.floor((T.len*60-T.left)/60)} 分</span></div>`:""}${rows.map(r=>`<div class="note"><b>${esc(r[0])}</b>　<span class="meta">${esc(r[1])}　已專注 ${r[2]} 分</span></div>`).join("")}`})()}`}
+const V={home,community,create,focus:focusV,profile,notifs};
+function render(){
+ const keep=document.activeElement&&document.activeElement.id;
+ document.getElementById("app").innerHTML=V[U.view]();
+ if(U.view==="notifs"){S.notes.forEach(n=>n.read=true);save()}
+ const items=[["home","首頁"],["community","社群"],["create","發佈"],["focus","專注"],["profile","我的"]];
+ document.getElementById("nav").innerHTML=items.map(([k,t])=>`<button class="${U.view===k?"on":""} ${k==="create"?"add":""}" data-a="nav" data-v="${k}" ${U.view===k?'aria-current="page"':""}>${t}${k==="notifs"&&unread()&&U.view!=="notifs"?`<span class="dot">${unread()}</span>`:""}</button>`).join("");
+ document.querySelector(".nav").style.display=U.zen&&U.view==="focus"?"none":"";
+ if(keep&&document.getElementById(keep))document.getElementById(keep).focus();
+}
+function readDraft(){const g=id=>document.getElementById(id);if(!g("f-title"))return;Object.assign(U.draft,{subj:g("f-subj").value,title:g("f-title").value,body:g("f-body").value,vis:g("f-vis").value,gid:g("f-gid")?g("f-gid").value:U.draft.gid})}
+const num=id=>+id;
+document.addEventListener("input",e=>{if(e.target.id==="a-vol"){AU.vol=e.target.value/100;if(AU.el)AU.el.volume=AU.vol}});
+(()=>{const n=today();if(S.last&&S.last!==n){const d=Math.floor((new Date(n)-new Date(S.last))/864e5);if(d>=3)S.notes.unshift({id:Date.now(),text:`你已經 ${d} 天沒上線了，小組夥伴都在等你回來。`,read:false,time:"剛剛"})}S.last=n;save()})();
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="d-text")document.querySelector('[data-a="dpost"]').click()});
+document.addEventListener("change",e=>{if(e.target.id==="f-vis"){readDraft();render()}});
+document.addEventListener("change",e=>{const f=e.target.id==="a-file"&&e.target.files[0];if(!f)return;if(!f.type.startsWith("image/")){toast("請選擇圖片檔");return}const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),s=Math.min(im.width,im.height),z=160;c.width=c.height=z;c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,z,z);S.avatarImg=c.toDataURL("image/jpeg",.8);S.avatar="";const n=document.getElementById("e-name");if(n)U.ed={name:n.value,goal:document.getElementById("e-goal").value,bio:document.getElementById("e-bio").value};save();render()};im.onerror=()=>toast("無法讀取這張圖片");im.src=r.result};r.readAsDataURL(f)});
+document.addEventListener("change",e=>{const f=e.target.id==="p-file"&&e.target.files[0];if(!f)return;if(!f.type.startsWith("image/")){toast("請選擇圖片檔");return}const d=U.draft;d.imgs=d.imgs||[];if(d.imgs.length>=3){toast("最多 3 張圖片");return}const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);d.imgs.push(c.toDataURL("image/jpeg",.7));readDraft();render()};im.onerror=()=>toast("無法讀取這張圖片");im.src=r.result};r.readAsDataURL(f)});
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-a]");if(!b)return;
+ const a=b.dataset.a,id=b.dataset.id,v=b.dataset.v;
+ if(U.view==="profile"&&U.edit&&document.getElementById("e-name"))U.ed={name:document.getElementById("e-name").value,goal:document.getElementById("e-goal").value,bio:document.getElementById("e-bio").value};
+ if(a==="pickimg"){document.getElementById("a-file").click();return}
+ if(a==="pickpost"){readDraft();document.getElementById("p-file").click();return}
+ if(U.view==="create")readDraft();
+ if(U.view==="focus"){const si=document.getElementById("t-subj");if(si)T.subj=si.value.trim()}
+ const toggle=(arr,x)=>{const i=arr.indexOf(x);i>=0?arr.splice(i,1):arr.push(x)};
+ if(a==="nav"){U.view=v;U.gid=null;U.err="";U.creating=false}
+ else if(a==="filter")U.filter=v;
+ else if(a==="open")U.open=U.open===num(id)?null:num(id);
+ else if(a==="like")toggle(S.liked,num(id));
+ else if(a==="save"){toggle(S.saved,num(id));toast(S.saved.includes(num(id))?"已加入收藏":"已取消收藏")}
+ else if(a==="join"){S.joined.push(id);toast("已加入小組")}
+ else if(a==="leave"){S.joined=S.joined.filter(x=>x!==id);toast("已退出小組")}
+ else if(a==="gopen")U.gid=id;
+ else if(a==="back")U.gid=null;
+ else if(a==="check"){const t=today();S.checks[t]=S.checks[t]||[];if(!S.checks[t].includes(id))S.checks[t].push(id);toast("打卡完成，今天也很棒")}
+ else if(a==="cheer")toast("已送出鼓勵給 "+v);
+ else if(a==="invite"){S.invited.push(v);toast("已送出邀請給 "+v);setTimeout(()=>addNote(v+" 接受了你的學習夥伴邀請"),2500)}
+ else if(a==="ptype")U.draft.type=v;
+ else if(a==="ptab"){U.ptab=v;U.psubj="全部"}
+ else if(a==="subj")U.subj=v;
+ else if(a==="psubj")U.psubj=v;
+ else if(a==="pedit"){U.edit=!U.edit;U.ed=null}
+ else if(a==="dpost"){const el=document.getElementById("d-text"),t=el?el.value.trim():"";if(t)(S.disc[id]=S.disc[id]||[]).push({author:S.name,text:t,time:"剛剛"})}
+ else if(a==="gsave"){const el=document.getElementById("g-goal");S.mygoal[id]=el?el.value.trim():"";toast("已儲存目標")}
+ else if(a==="claim"){if(S.claimed[id]!==wk()){S.claimed[id]=wk();const own=S.pets.map(p=>p.k),left=PETS.filter(p=>!own.includes(p.k));S.stars+=10;if(left.length){const p=left[Math.floor(Math.random()*left.length)];S.pets.push({k:p.k,date:today(),from:gname(id)});toast("獲得 "+p.e+" "+p.n+" 與 10 顆星星")}else toast("獲得 10 顆星星（寵物已全數收集）")}}
+ else if(a==="pactive")S.active=v;
+ else if(a==="snd")sound(v);
+ else if(a==="gnew"){U.creating=true;U.gerr="";U.gd=null}
+ else if(a==="gcancel")U.creating=false;
+ else if(a==="gdel")U.delc=id;
+ else if(a==="gdelno")U.delc=null;
+ else if(a==="gdelok"){S.myGroups=S.myGroups.filter(x=>x.id!==id);S.joined=S.joined.filter(x=>x!==id);delete S.disc[id];delete S.mygoal[id];delete S.claimed[id];Object.keys(S.checks).forEach(d=>{S.checks[d]=S.checks[d].filter(x=>x!==id)});S.posts.forEach(p=>{if(p.vis==="g:"+id)p.vis="private"});U.delc=null;U.gid=null;toast("小組已刪除")}
+ else if(a==="gcreate"){const g=i=>document.getElementById(i).value.trim();const d={name:g("g-name"),subj:g("g-subj"),goal:g("g-goal"),mem:g("g-mem")};U.gd=d;const ms=[...new Set(d.mem.split(/[,，、\s]+/).filter(Boolean).filter(x=>x!==S.name))].slice(0,12);if(!d.name||!d.goal)U.gerr="請填寫小組名稱與目標。";else{const id="u"+Date.now();S.myGroups.push({id,name:d.name,subj:d.subj,goal:d.goal,members:ms.map(n=>[n,0])});S.joined.push(id);U.creating=false;U.gd=null;U.gerr="";U.gid=id;toast("小組已建立")}}
+ else if(a==="zen")U.zen=!U.zen;
+ else if(a==="avatar"){S.avatar=v;S.avatarImg=""}
+ else if(a==="rmimg")S.avatarImg="";
+ else if(a==="rmpimg")U.draft.imgs.splice(+v,1);
+ else if(a==="bg")S.bg=v;
+ else if(a==="wear")S.acc=S.acc===v?"":v;
+ else if(a==="buy"){const x=ACCS.find(y=>y.k===v);if(S.stars>=x.c){S.stars-=x.c;S.accs.push(v);S.acc=v;toast("已兌換 "+x.n)}else toast("星星不足，還差 "+(x.c-S.stars)+" 顆")}
+ else if(a==="nudge"){S.nudged[v]=today();toast("已提醒 "+v+"，他回來時會收到通知")}
+ else if(a==="psave"){const g=i=>document.getElementById(i).value.trim();const nn=g("e-name")||S.name;S.posts.forEach(p=>{if(p.author===S.name)p.author=nn});S.name=nn;S.goal=g("e-goal");S.bio=g("e-bio");const av=document.getElementById("e-av");if(av&&av.value.trim()){S.avatar=Array.from(av.value.trim()).slice(0,2).join("");S.avatarImg=""}U.edit=false;U.ed=null;toast("已儲存")}
+ else if(a==="pmode"){const[m,l]=v.split(":");clearInterval(T.iv);Object.assign(T,{mode:m,len:+l,left:+l*60,run:false})}
+ else if(a==="pstart"){if(T.run){clearInterval(T.iv);T.run=false}else{T.end=Date.now()+T.left*1000;T.run=true;T.iv=setInterval(tick,500)}}
+ else if(a==="preset"){clearInterval(T.iv);T.run=false;T.left=T.len*60}
+ else if(a==="publish"){
+  const d=U.draft;
+  if(!d.title.trim()||!d.body.trim()){U.err="請填寫標題與內容。"}else if(d.vis==="group"&&!S.joined.length){U.err="請先加入小組，才能只分享給小組。"}
+  else{S.posts.unshift({id:Date.now(),type:d.type,subj:d.subj.trim(),title:d.title.trim(),body:d.body.trim(),author:S.name,vis:d.vis==="group"?"g:"+(S.joined.includes(d.gid)?d.gid:S.joined[0]):d.vis,likes:0,imgs:d.imgs||[],time:"剛剛"});
+   const pub=d.vis!=="private";U.draft={type:"筆記",subj:"",title:"",body:"",vis:"public"};U.err="";U.view=pub?"home":"profile";U.ptab="posts";toast("已發佈");
+   if(pub)setTimeout(()=>addNote("小宇收藏了你的分享"),2500)}
+ }
+ save();render();
+});
+render();
+</script>
+</body>
+</html>
